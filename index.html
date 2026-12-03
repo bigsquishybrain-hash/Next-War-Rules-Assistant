@@ -149,7 +149,7 @@ textarea.ask{width:100%;min-height:90px;resize:vertical}
 #lb .lbh{display:flex;align-items:center;gap:6px;padding:6px 8px;background:var(--accent);color:var(--accent-ink);cursor:move;user-select:none;touch-action:none;flex:0 0 auto}
 #lb .lbh b{flex:1 1 auto;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:.85rem}
 #lb .lbh button{font:inherit;font-size:.8rem;border:1px solid rgba(255,255,255,.5);background:rgba(255,255,255,.15);color:inherit;border-radius:6px;padding:2px 8px;cursor:pointer}
-#lb .lbb{flex:1 1 auto;overflow:auto;background:#fff;cursor:grab;touch-action:none}
+#lb .lbb{flex:1 1 auto;overflow-x:auto;overflow-y:scroll;overscroll-behavior:contain;background:#fff;cursor:grab;touch-action:none}
 #lb .lbb.drag{cursor:grabbing}
 #lb .lbb img{display:block;max-width:none;user-select:none;-webkit-user-drag:none}
 #lb .lbz{font-size:.75rem;min-width:3.2em;text-align:center}
@@ -820,7 +820,7 @@ $("#chAll").onchange = renderCharts;
 var LB = { z: 1, fit: true }, lbBox = ld("lbbox", null);
 function lbApply(){
   var img = $("#lbI"), body = $("#lbB"); if(!img.naturalWidth) return;
-  if(LB.fit) LB.z = Math.min((body.clientWidth - 2) / img.naturalWidth, (body.clientHeight - 2) / img.naturalHeight, 1.5);
+  if(LB.fit) LB.z = Math.min((body.clientWidth - 2) / img.naturalWidth, 1.5); /* fit width; tall charts scroll vertically */
   LB.z = Math.max(0.1, Math.min(6, LB.z));
   img.style.width = Math.round(img.naturalWidth * LB.z) + "px";
   $("#lbZ").textContent = Math.round(LB.z * 100) + "%";
